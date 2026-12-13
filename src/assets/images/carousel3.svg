@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+  <defs>
+    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fa709a"/>
+      <stop offset="1" stop-color="#fee140"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#g3)"/>
+  <circle cx="90" cy="300" r="80" fill="#ffffff" opacity="0.12"/>
+  <circle cx="540" cy="80" r="70" fill="#ffffff" opacity="0.1"/>
+  <path d="M470 210h36v36h36v36h-36v36h-36v-36h-36v-36h36z" fill="#ffffff" opacity="0.25"/>
+  <text x="50" y="150" font-size="44" font-weight="bold" fill="#ffffff" font-family="Microsoft Yahei, sans-serif">全程跟踪</text>
+  <text x="50" y="205" font-size="26" fill="#ffffff" opacity="0.9" font-family="Microsoft Yahei, sans-serif">就诊提醒 · 贴心服务</text>
+  <text x="50" y="250" font-size="18" fill="#ffffff" opacity="0.75" font-family="Microsoft Yahei, sans-serif">随时了解挂号状态</text>
+</svg>

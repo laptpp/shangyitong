@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4facfe"/>
+      <stop offset="1" stop-color="#00c6fb"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#g1)"/>
+  <circle cx="500" cy="60" r="90" fill="#ffffff" opacity="0.12"/>
+  <circle cx="80" cy="320" r="70" fill="#ffffff" opacity="0.1"/>
+  <path d="M470 200h40v40h40v40h-40v40h-40v-40h-40v-40h40z" fill="#ffffff" opacity="0.25"/>
+  <text x="50" y="150" font-size="44" font-weight="bold" fill="#ffffff" font-family="Microsoft Yahei, sans-serif">预约挂号</text>
+  <text x="50" y="205" font-size="26" fill="#ffffff" opacity="0.9" font-family="Microsoft Yahei, sans-serif">足不出户 · 轻松就医</text>
+  <text x="50" y="250" font-size="18" fill="#ffffff" opacity="0.75" font-family="Microsoft Yahei, sans-serif">覆盖北京多家三甲医院号源</text>
+</svg>
