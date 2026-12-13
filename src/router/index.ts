@@ -15,6 +15,11 @@ const router = createRouter({
       meta: { title: '首页' }
     },
     {
+      path: '/help',
+      component: () => import('@/pages/help/index.vue'),
+      meta: { title: '帮助中心' }
+    },
+    {
       // 医院详情：左侧菜单 + 子路由
       path: '/hospital',
       component: () => import('@/pages/hospital/index.vue'),

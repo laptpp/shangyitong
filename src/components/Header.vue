@@ -26,7 +26,7 @@ const logout = () => {
       </div>
 
       <div class="right">
-        <span class="help">帮助中心</span>
+        <span class="help" @click="router.push('/help')">帮助中心</span>
         <el-divider direction="vertical" />
         <template v-if="userStore.userInfo">
           <span class="username" @click="router.push('/user')">{{
