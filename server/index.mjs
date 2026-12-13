@@ -366,6 +366,45 @@ const server = createServer(async (req, res) => {
     return send(res, true)
   }
 
+  // 修改昵称
+  if (path === '/user/auth/updateUser' && req.method === 'POST') {
+    const token = req.headers.token || ''
+    const user = usersByToken.get(token)
+    if (!user) return sendFail(res, '未登录')
+    const { name } = await readBody(req)
+    if (!name || !name.trim()) return sendFail(res, '昵称不能为空')
+    user.name = name.trim().slice(0, 20)
+    writeFileSync(
+      'server/users.json',
+      JSON.stringify([...usersByToken.values()])
+    )
+    return send(res, true)
+  }
+
+  // 意见反馈：追加到本机存档
+  if (path === '/user/feedback/save' && req.method === 'POST') {
+    const token = req.headers.token || ''
+    if (!usersByToken.has(token)) return sendFail(res, '未登录')
+    const { content, contact } = await readBody(req)
+    if (!content || content.trim().length < 5) {
+      return sendFail(res, '反馈内容至少5个字')
+    }
+    let list = []
+    try {
+      list = JSON.parse(readFileSync('server/feedback.json', 'utf8'))
+    } catch {
+      // 首次提交无存档
+    }
+    list.push({
+      token,
+      content: content.trim(),
+      contact: contact || '',
+      time: new Date().toLocaleString('zh-CN')
+    })
+    writeFileSync('server/feedback.json', JSON.stringify(list))
+    return send(res, true)
+  }
+
   // 证件图片上传（存本机 server/uploads）
   if (path === '/oss/file/fileUpload' && req.method === 'POST') {
     const file = await parseUpload(req)
@@ -404,7 +443,8 @@ const server = createServer(async (req, res) => {
         Number(orderPageMatch[1]),
         Number(orderPageMatch[2]),
         url.searchParams.get('patientId') || '',
-        url.searchParams.get('orderStatus') ?? ''
+        url.searchParams.get('orderStatus') ?? '',
+        url.searchParams.get('hoscode') || ''
       )
     )
   }

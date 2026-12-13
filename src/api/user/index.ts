@@ -8,7 +8,9 @@ import type {
   PatientOperateResponseData,
   AuthUserInfoResponseData,
   CertTypeListResponseData,
-  UserAuthResponseData
+  UserAuthResponseData,
+  UpdateUserResponseData,
+  FeedbackResponseData
 } from './type'
 
 // 获取手机验证码
@@ -64,3 +66,11 @@ export const reqUserAuth = (data: {
   certificatesNo: string
   certificatesUrl: string
 }) => request.post<unknown, UserAuthResponseData>('/user/auth/userAuah', data)
+
+// 修改昵称
+export const reqUpdateUser = (name: string) =>
+  request.post<unknown, UpdateUserResponseData>('/user/auth/updateUser', { name })
+
+// 提交意见反馈
+export const reqSaveFeedback = (data: { content: string; contact: string }) =>
+  request.post<unknown, FeedbackResponseData>('/user/feedback/save', data)

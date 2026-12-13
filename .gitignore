@@ -1,6 +1,7 @@
 node_modules/
 dist/
 server/users.json
+server/feedback.json
 server/uploads/
 server/server.log
 server/vite.log

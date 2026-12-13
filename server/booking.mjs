@@ -238,6 +238,7 @@ export const submitOrder = (token, hoscode, scheduleId, patientId) => {
     token,
     patientId,
     scheduleId,
+    hoscode,
     outTradeNo: `YYGH${Date.now()}${id}`,
     orderStatus: 0,
     param: { orderStatusString: '待支付' },
@@ -301,11 +302,12 @@ export const confirmPay = (id) => {
 export const queryPayStatus = (id) => paidOrders.has(String(id))
 
 // 挂号订单分页列表
-export const orderPageList = (token, page, limit, patientId, orderStatus) => {
+export const orderPageList = (token, page, limit, patientId, orderStatus, hoscode) => {
   const all = [...orders.values()]
     .filter((o) => o.token === token)
     .filter((o) => !patientId || o.patientId === patientId)
     .filter((o) => orderStatus === '' || o.orderStatus === Number(orderStatus))
+    .filter((o) => !hoscode || o.hoscode === hoscode)
     .sort((a, b) => b.id - a.id)
   return {
     records: all.slice((page - 1) * limit, page * limit),

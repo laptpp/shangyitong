@@ -95,3 +95,13 @@ export interface CertTypeListResponseData extends ResponseData {
 export interface UserAuthResponseData extends ResponseData {
   data: boolean
 }
+
+// 修改昵称
+export interface UpdateUserResponseData extends ResponseData {
+  data: boolean
+}
+
+// 提交意见反馈
+export interface FeedbackResponseData extends ResponseData {
+  data: boolean
+}

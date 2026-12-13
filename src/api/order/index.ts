@@ -48,7 +48,7 @@ export const reqQueryPayStatus = (orderId: string) =>
 export const reqOrderPageList = (
   page: number,
   limit: number,
-  searchObj: { patientId: string; orderStatus: string }
+  searchObj: { patientId: string; orderStatus: string; hoscode?: string }
 ) =>
   request.get<unknown, OrderPageResponseData>(
     `/order/orderInfo/auth/${page}/${limit}`,
